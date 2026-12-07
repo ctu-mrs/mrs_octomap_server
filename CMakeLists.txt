@@ -75,8 +75,31 @@ add_library(MrsOctomapServer_OctomapServer SHARED
   src/conversions.cpp
 )
 
-ament_target_dependencies(MrsOctomapServer_OctomapServer
-  ${DEPENDENCIES}
+target_link_libraries(MrsOctomapServer_OctomapServer
+  rclcpp::rclcpp
+  rclcpp_components::component
+  Eigen3::Eigen
+  ${sensor_msgs_TARGETS}
+  ${std_srvs_TARGETS}
+  ${std_msgs_TARGETS}
+  ${geometry_msgs_TARGETS}
+  laser_geometry::laser_geometry
+  mrs_lib::mrs_lib
+  ${mrs_msgs_TARGETS}
+  ${OCTOMAP_LIBRARIES}
+  ${octomap_msgs_TARGETS}
+  ${PCL_LIBRARIES}
+  ${pcl_conversions_TARGETS}
+  ${pcl_conversions_LIBRARIES}
+  pcl_ros::pcl_ros_tf
+  ${mrs_modules_msgs_TARGETS}
+)
+
+target_include_directories(MrsOctomapServer_OctomapServer
+  PUBLIC
+  ${OCTOMAP_INCLUDE_DIRS}
+  ${PCL_INCLUDE_DIRS}
+  ${pcl_conversions_INCLUDE_DIRS}
 )
 
 rclcpp_components_register_nodes(MrsOctomapServer_OctomapServer PLUGIN "mrs_octomap_server::OctomapServer" EXECUTABLE MrsOctomapServer_OctomapServer)
