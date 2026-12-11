@@ -58,15 +58,6 @@ foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
 
-# Jazzy's pcl_conversions exports no target, only variables (Lyrical: pcl_conversions::pcl_conversions)
-if(NOT TARGET pcl_conversions::pcl_conversions)
-  add_library(pcl_conversions::pcl_conversions INTERFACE IMPORTED)
-  set_target_properties(pcl_conversions::pcl_conversions PROPERTIES
-    INTERFACE_INCLUDE_DIRECTORIES "${pcl_conversions_INCLUDE_DIRS}"
-    INTERFACE_LINK_LIBRARIES "${pcl_conversions_LIBRARIES}"
-  )
-endif()
-
 include_directories(
   include
   ${rclcpp_INCLUDE_DIRS}
@@ -98,7 +89,8 @@ target_link_libraries(MrsOctomapServer_OctomapServer
   ${OCTOMAP_LIBRARIES}
   ${octomap_msgs_TARGETS}
   ${PCL_LIBRARIES}
-  pcl_conversions::pcl_conversions
+  ${pcl_conversions_TARGETS}
+  ${pcl_conversions_LIBRARIES}
   pcl_ros::pcl_ros_tf
   ${mrs_modules_msgs_TARGETS}
 )
@@ -107,6 +99,7 @@ target_include_directories(MrsOctomapServer_OctomapServer
   PUBLIC
   ${OCTOMAP_INCLUDE_DIRS}
   ${PCL_INCLUDE_DIRS}
+  ${pcl_conversions_INCLUDE_DIRS}
 )
 
 rclcpp_components_register_nodes(MrsOctomapServer_OctomapServer PLUGIN "mrs_octomap_server::OctomapServer" EXECUTABLE MrsOctomapServer_OctomapServer)
